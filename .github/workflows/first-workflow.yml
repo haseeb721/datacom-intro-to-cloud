@@ -1,0 +1,16 @@
+name: First Workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Say hello using a repository variable
+        run: |
+          echo "Hello from Datacom Introduction to Cloud!"
+          echo "Message from the repository variable: ${{ vars.WELCOME_MESSAGE }}"
